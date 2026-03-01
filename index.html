@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anonymous Notes</title>
+    <style>
+        body { background-color: #d2b48c; display: flex; justify-content: center; padding: 50px; margin: 0; }
+        .paper { 
+            background-color: #fdf5e6; 
+            background-image: radial-gradient(#bc9d7a 1px, transparent 1px);
+            background-size: 24px 24px;
+            width: 100%; max-width: 500px; min-height: 500px;
+            padding: 40px; border-radius: 5px; box-shadow: 10px 10px 20px rgba(0,0,0,0.2);
+            font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+        }
+        input, textarea { 
+            width: 100%; background: transparent; border: none; 
+            border-bottom: 2px solid #bc9d7a; font-family: inherit; 
+            font-size: 1.2rem; margin-bottom: 20px; outline: none; 
+        }
+        button { background: #8b4513; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 20px; }
+        .note { margin-top: 30px; border-top: 1px dashed #bc9d7a; padding-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="paper">
+        <h2>To:</h2>
+        <input type="text" id="name" placeholder="Name...">
+        <h2>Message:</h2>
+        <textarea id="msg" placeholder="Write here..."></textarea>
+        <button onclick="post()">Send Anonymously</button>
+        <div id="board"></div>
+    </div>
+
+    <script>
+        function post() {
+            const name = document.getElementById('name').value;
+            const msg = document.getElementById('msg').value;
+            const board = document.getElementById('board');
+            if(!name || !msg) return;
+            const div = document.createElement('div');
+            div.className = 'note';
+            div.innerHTML = `<p><strong>To: ${name}</strong></p><p>${msg}</p>`;
+            board.prepend(div);
+            document.getElementById('name').value = '';
+            document.getElementById('msg').value = '';
+        }
+    </script>
+</body>
+</html>
