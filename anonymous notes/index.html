@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* 1. The Background */
+    body {
+        background-color: #d2b48c;
+        /* Tan/Light Brown */
+        display: flex;
+        justify-content: center;
+        padding-top: 50px;
+        margin: 0;
+    }
+
+    /* 2. The Paper with Dot Grid */
+    .letter-container {
+        width: 450px;
+        background-color: #fdf5e6;
+        /* Old Lace / Beige */
+        background-image: radial-gradient(#bc9d7a 1px, transparent 1px);
+        background-size: 25px 25px;
+        /* Size of the dots */
+        padding: 40px;
+        border-radius: 4px;
+        box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
+        min-height: 600px;
+    }
+
+    /* 3. The Handwriting Style */
+    input,
+    textarea,
+    .note-text {
+        font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid #bc9d7a;
+        width: 100%;
+        margin-bottom: 20px;
+        font-size: 1.2rem;
+        outline: none;
+    }
+
+    button {
+        background-color: #8b4513;
+        /* Saddle Brown */
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-family: sans-serif;
+    }
+
+    button:hover {
+        background-color: #a0522d;
+    }
+</style>
+<<div class="letter-container">
+    <div class="input-section">
+        <label>To:</label>
+        <input type="text" id="recipient" placeholder="Enter name...">
+
+        <label>Message:</label>
+        <textarea id="message" placeholder="Write something kind..."></textarea>
+
+        <button onclick="sendNote()">Post Note</button>
+    </div>
+
+    <div id="board">
+    </div>
+    </div>body>
+
+    </body>
+    <script>
+        function sendNote() {
+            // Grab the text from the inputs
+            const nameInput = document.getElementById('recipient');
+            const messageInput = document.getElementById('message');
+            const board = document.getElementById('board');
+
+            // Check if they are empty
+            if (nameInput.value === "" || messageInput.value === "") {
+                alert("The paper is empty!");
+                return;
+            }
+
+            // Create a "New Note" element
+            const newNote = document.createElement('div');
+            newNote.style.marginTop = "30px";
+            newNote.style.borderTop = "1px solid #bc9d7a";
+
+            // Add the content inside the note
+            newNote.innerHTML = `
+            <p class="note-text"><strong>To: ${nameInput.value}</strong></p>
+            <p class="note-text">${messageInput.value}</p>
+            <p style="font-family: sans-serif; font-size: 0.7em; opacity: 0.6;">— Anonymous</p>
+        `;
+
+            // Put the note on the board
+            board.prepend(newNote);
+
+            // Clear the input boxes
+            nameInput.value = "";
+            messageInput.value = "";
+        }
+    </script>
+
+</html>
